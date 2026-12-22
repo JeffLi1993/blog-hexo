@@ -1,0 +1,26 @@
+<!-- Top Promo Banner -->
+<div id="top-banner" role="region" aria-label="promo">
+  <a class="top-banner-link" href="https://oneaster.ai/models/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">
+    <span class="top-banner-text">🔥 最便宜的 GPT 6.3 Astra API</span>
+    <span class="top-banner-arrow" aria-hidden="true">↗</span>
+  </a>
+  <button type="button" class="top-banner-close" aria-label="关闭">&times;</button>
+</div>
+<script>
+(function () {
+  var KEY = 'bysocket_top_banner_closed';
+  var banner = document.getElementById('top-banner');
+  if (!banner) return;
+  var closed = false;
+  try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (closed) { banner.parentNode.removeChild(banner); return; }
+  document.body.classList.add('has-top-banner');
+  banner.querySelector('.top-banner-close').addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    try { localStorage.setItem(KEY, '1'); } catch (err) {}
+    document.body.classList.remove('has-top-banner');
+    banner.parentNode.removeChild(banner);
+  });
+})();
+</script>

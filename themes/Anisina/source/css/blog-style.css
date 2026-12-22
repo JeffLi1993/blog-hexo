@@ -1291,3 +1291,66 @@ article .post-container h2::after {
 }
 
 
+
+/* ===== Top Promo Banner ===== */
+#top-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d0d0f;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    padding: 0 44px;
+    text-align: center;
+    box-sizing: border-box;
+}
+#top-banner .top-banner-link {
+    color: #fff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+#top-banner .top-banner-link:hover { color: #fff; opacity: .88; }
+#top-banner .top-banner-arrow { font-size: 13px; opacity: .9; }
+#top-banner .top-banner-close {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    line-height: 24px;
+    text-align: center;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: rgba(255,255,255,.72);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+}
+#top-banner .top-banner-close:hover { color: #fff; background: rgba(255,255,255,.12); }
+
+body.has-top-banner { padding-top: 40px; }
+body.has-top-banner .navbar-custom,
+body.has-top-banner .navbar-fixed-top { top: 40px; }
+body.has-top-banner .container .toc-wrap.toc-fixed { top: 125px; }
+body.has-top-banner.page-fullscreen .intro-header,
+body.has-top-banner.page-fullscreen #tag-heading { top: 40px; height: calc(100% - 40px); }
+body.has-top-banner .post-title-fixed { top: 0; }
+@media screen and (max-width: 768px) {
+    #top-banner { font-size: 13px; padding: 0 40px; }
+}
